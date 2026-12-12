@@ -15,17 +15,80 @@
     --text: #374151;
     --text-light: #6b7280;
     --gradient: linear-gradient(135deg, #6366f1 0%, #10b981 100%);
+
+    /* Theme tokens */
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --heading: #1f2937;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --shadow-sm: rgba(0, 0, 0, 0.08);
+    --shadow-md: rgba(0, 0, 0, 0.15);
+
+    /* Google accent colours (used sparingly) */
+    --g-blue: #4285f4;
+    --g-red: #ea4335;
+    --g-yellow: #fbbc05;
+    --g-green: #34a853;
+
+    --nav-h: 70px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+    --light: #0f172a;
+    --border: #1f2a3d;
+    --text: #cbd5e1;
+    --text-light: #94a3b8;
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --heading: #f1f5f9;
+    --nav-bg: rgba(11, 17, 32, 0.8);
+    --shadow-sm: rgba(0, 0, 0, 0.35);
+    --shadow-md: rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text);
     line-height: 1.6;
-    background-color: #ffffff;
+    background-color: var(--bg);
 }
 
-html {
-    scroll-behavior: smooth;
+section {
+    scroll-margin-top: var(--nav-h);
+}
+
+/* Elements waiting to slide in from the side must not create horizontal scrolling */
+section,
+.footer {
+    overflow-x: clip;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 2000;
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: 12px;
 }
 
 .container {
@@ -39,10 +102,18 @@ html {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.navbar.scrolled {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 6px 24px var(--shadow-sm);
 }
 
 .navbar .container {
@@ -68,14 +139,63 @@ html {
 }
 
 .nav-links a {
+    position: relative;
+    display: inline-block;
+    padding: 4px 0;
     text-decoration: none;
     color: var(--text);
     font-weight: 500;
     transition: color 0.3s;
 }
 
-.nav-links a:hover {
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, transform 0.3s var(--ease-out);
+}
+
+.theme-toggle:hover {
+    background: var(--light);
+    transform: rotate(15deg);
 }
 
 .hamburger {
@@ -83,6 +203,9 @@ html {
     flex-direction: column;
     gap: 5px;
     cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 8px 4px;
 }
 
 .hamburger span {
@@ -90,12 +213,24 @@ html {
     height: 3px;
     background: var(--primary);
     border-radius: 2px;
-    transition: 0.3s;
+    transition: transform 0.3s var(--ease-out), opacity 0.2s;
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 /* Hero Section */
 .hero {
-    margin-top: 60px;
+    margin-top: var(--nav-h);
     padding: 80px 0;
     background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
     overflow: hidden;
@@ -108,16 +243,12 @@ html {
     align-items: center;
 }
 
-.hero-content {
-    animation: slideInLeft 0.8s ease;
-}
-
 .hero-title {
     font-size: 3.5rem;
     font-weight: 800;
     line-height: 1.2;
-    margin-bottom: 20px;
-    color: var(--dark);
+    margin-bottom: 14px;
+    color: var(--heading);
 }
 
 .gradient-text {
@@ -127,11 +258,38 @@ html {
     background-clip: text;
 }
 
+/* Small animated Google-colour accent (a 120x4px strip, so it is cheap to animate) */
+.accent-bar {
+    position: relative;
+    width: 120px;
+    height: 4px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.accent-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green), var(--g-blue));
+    background-size: 50% 100%;
+    animation: accentSlide 7s linear infinite;
+}
+
 .hero-subtitle {
     font-size: 1.5rem;
     color: var(--primary);
     margin-bottom: 15px;
     font-weight: 600;
+}
+
+.hero-subtitle span {
+    display: inline-block;
+    margin-right: 0.35em;
 }
 
 .hero-description {
@@ -152,10 +310,14 @@ html {
     border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
-    transition: all 0.3s;
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s, background-color 0.3s, color 0.3s;
     border: none;
     cursor: pointer;
     font-size: 1rem;
+}
+
+.btn:active {
+    transform: scale(0.97);
 }
 
 .btn-primary {
@@ -167,6 +329,10 @@ html {
 .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.97);
 }
 
 .btn-secondary {
@@ -194,7 +360,7 @@ html {
     align-items: center;
     justify-content: center;
     color: var(--primary);
-    transition: all 0.3s;
+    transition: transform 0.3s var(--ease-out), background-color 0.3s, color 0.3s;
     text-decoration: none;
     font-size: 1.2rem;
 }
@@ -211,28 +377,27 @@ html {
     align-items: center;
     min-height: 500px;
 }
+
+.profile-photo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    animation: floatSoft 6s ease-in-out 1.2s infinite;
 }
 
-.profile-photo-container{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    width:100%;
+.profile-photo {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #6366f1;
+    box-shadow: 0 15px 35px rgba(99, 102, 241, .25);
+    transition: transform 0.4s var(--ease-out);
 }
 
-.profile-photo{
-    width:320px;
-    height:320px;
-    object-fit:cover;
-    border-radius:50%;
-    border:6px solid #6366f1;
-    box-shadow:0 15px 35px rgba(99,102,241,.25);
-    transition:0.3s ease;
-}
-
-.profile-photo:hover{
-    transform:scale(1.05);
-}
+.profile-photo:hover {
+    transform: scale(1.05);
 }
 
 /* About Section */
@@ -246,7 +411,7 @@ html {
     font-weight: 800;
     margin-bottom: 50px;
     text-align: center;
-    color: var(--dark);
+    color: var(--heading);
 }
 
 .about-content {
@@ -254,6 +419,22 @@ html {
     grid-template-columns: 1fr 1fr;
     gap: 50px;
     align-items: center;
+}
+
+.about-image {
+    display: flex;
+    justify-content: center;
+}
+
+.about-photo {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    aspect-ratio: 320 / 380;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
 }
 
 .about-text p {
@@ -277,6 +458,7 @@ html {
 
 .stat h3 {
     font-size: 2.5rem;
+    font-variant-numeric: tabular-nums;
     background: var(--gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -287,19 +469,7 @@ html {
 .stat p {
     color: var(--text-light);
     font-size: 0.95rem;
-}
-
-.image-placeholder {
-    width: 300px;
-    height: 300px;
-    background: var(--gradient);
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 5rem;
-    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+    margin-bottom: 0;
 }
 
 /* Projects Section */
@@ -314,17 +484,17 @@ html {
 }
 
 .project-card {
-    background: white;
+    background: var(--surface);
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s;
+    box-shadow: 0 5px 20px var(--shadow-sm);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease, border-color 0.3s;
     border: 1px solid var(--border);
 }
 
 .project-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 15px 40px var(--shadow-md);
 }
 
 .project-image {
@@ -334,6 +504,15 @@ html {
     justify-content: center;
     color: white;
     font-size: 3rem;
+    overflow: hidden;
+}
+
+.project-image i {
+    transition: transform 0.5s var(--ease-out);
+}
+
+.project-card:hover .project-image i {
+    transform: scale(1.18);
 }
 
 .ai-ml-gradient {
@@ -355,7 +534,7 @@ html {
 .project-content h3 {
     font-size: 1.5rem;
     margin-bottom: 10px;
-    color: var(--dark);
+    color: var(--heading);
 }
 
 .project-content > p:nth-of-type(1) {
@@ -393,12 +572,15 @@ html {
     text-decoration: none;
     font-weight: 600;
     display: inline-block;
-    transition: all 0.3s;
 }
 
-.project-link:hover {
-    gap: 10px;
-    transform: translateX(5px);
+.project-link .arrow {
+    display: inline-block;
+    transition: transform 0.3s var(--ease-out);
+}
+
+.project-link:hover .arrow {
+    transform: translateX(6px);
 }
 
 /* Skills Section */
@@ -414,11 +596,11 @@ html {
 }
 
 .skill-category {
-    background: white;
+    background: var(--surface);
     padding: 30px;
     border-radius: 15px;
     border: 1px solid var(--border);
-    transition: all 0.3s;
+    transition: box-shadow 0.3s, border-color 0.3s;
 }
 
 .skill-category:hover {
@@ -448,7 +630,7 @@ html {
     border-radius: 20px;
     font-size: 0.9rem;
     font-weight: 500;
-    transition: all 0.3s;
+    transition: transform 0.3s var(--ease-out), background-color 0.3s, color 0.3s, border-color 0.3s;
     border: 1px solid rgba(99, 102, 241, 0.2);
 }
 
@@ -456,6 +638,7 @@ html {
     background: var(--gradient);
     color: white;
     border-color: var(--primary);
+    transform: translateY(-3px);
 }
 
 /* Achievements Section */
@@ -472,10 +655,10 @@ html {
 .achievement-item {
     text-align: center;
     padding: 40px 30px;
-    background: white;
+    background: var(--surface);
     border-radius: 15px;
     border: 1px solid var(--border);
-    transition: all 0.3s;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.3s, border-color 0.3s;
 }
 
 .achievement-item:hover {
@@ -498,7 +681,7 @@ html {
 }
 
 .achievement-item h3 {
-    color: var(--dark);
+    color: var(--heading);
     margin-bottom: 15px;
     font-size: 1.3rem;
 }
@@ -550,7 +733,7 @@ html {
 }
 
 .info-item h4 {
-    color: var(--dark);
+    color: var(--heading);
     margin-bottom: 5px;
 }
 
@@ -558,10 +741,15 @@ html {
     color: var(--text-light);
     text-decoration: none;
     margin: 0;
+    transition: color 0.3s;
 }
 
 .info-item a:hover {
     color: var(--primary);
+}
+
+.info-item .info-note {
+    font-size: 0.9rem;
 }
 
 .contact-form {
@@ -577,15 +765,22 @@ html {
     border-radius: 8px;
     font-family: inherit;
     font-size: 1rem;
-    transition: all 0.3s;
-    background: white;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease-out), background-color 0.3s;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--text-light);
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    transform: translateY(-2px);
 }
 
 /* Footer */
@@ -619,42 +814,182 @@ html {
     color: var(--primary);
 }
 
-/* Animations */
-@keyframes slideInLeft {
+/* Back to top */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gradient);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity 0.3s ease, transform 0.35s var(--ease-out), visibility 0.3s;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.back-to-top.show:hover {
+    transform: translateY(-4px);
+}
+
+/* ---------- Animations ---------- */
+
+/* Hero load sequence (CSS only, so it plays immediately) */
+html.js .hero-anim {
+    animation: heroIn 0.9s var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+}
+
+html.js .hero-anim-image {
+    animation-name: heroImageIn;
+}
+
+/* Scroll reveal: hidden until the observer adds .is-visible.
+   The animation does not use fill-mode "forwards", so after it ends the element
+   returns to its normal styles and its hover transforms keep working. */
+html.js [data-reveal] {
+    --from: translate3d(0, 28px, 0);
+}
+html.js [data-reveal="left"]  { --from: translate3d(-40px, 0, 0); }
+html.js [data-reveal="right"] { --from: translate3d(40px, 0, 0); }
+html.js [data-reveal="scale"] { --from: translate3d(0, 20px, 0) scale(0.94); }
+html.js [data-reveal="fade"]  { --from: none; }
+
+html.js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: var(--from);
+}
+
+html.js [data-reveal].is-visible {
+    animation: reveal 0.8s var(--ease-out) backwards;
+    animation-delay: var(--d, 0ms);
+}
+
+/* Skill chips appear one after another once their card is visible */
+html.js .skill-category:not(.is-visible) .skill-item {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+}
+
+html.js .skill-category.is-visible .skill-item {
+    animation: chipIn 0.5s var(--ease-out) backwards;
+    animation-delay: calc(var(--d, 0ms) + 250ms + var(--j, 0) * 55ms);
+}
+
+@keyframes heroIn {
     from {
         opacity: 0;
-        transform: translateX(-30px);
+        transform: translate3d(0, 24px, 0);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: none;
     }
 }
 
-@keyframes slideInRight {
+@keyframes heroImageIn {
     from {
         opacity: 0;
-        transform: translateX(30px);
+        transform: scale(0.94);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: none;
     }
 }
 
-@keyframes float {
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: var(--from);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes chipIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes floatSoft {
     0%, 100% {
-        transform: translateY(0px);
+        transform: translate3d(0, 0, 0);
     }
     50% {
-        transform: translateY(-20px);
+        transform: translate3d(0, -10px, 0);
     }
+}
+
+@keyframes accentSlide {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* Smooth light/dark switch: only active for a moment while the theme changes */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease !important;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
     .nav-links {
-        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 20px 16px;
+        background: var(--surface);
+        box-shadow: 0 12px 24px var(--shadow-sm);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.3s var(--ease-out), visibility 0.25s;
+    }
+
+    .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+    }
+
+    .nav-links a::after {
+        bottom: 6px;
+        width: 40px;
     }
 
     .hamburger {
@@ -685,10 +1020,8 @@ html {
         grid-template-columns: 1fr;
     }
 
-    .image-placeholder {
-        width: 200px;
-        height: 200px;
-        font-size: 3rem;
+    .about-photo {
+        max-width: 240px;
     }
 
     .stats {
@@ -706,6 +1039,11 @@ html {
 
     .projects-grid {
         grid-template-columns: 1fr;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
     }
 }
 
@@ -725,5 +1063,37 @@ html {
     .skills-grid,
     .achievements-grid {
         grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Accessibility: honour the "reduce motion" setting. Content is shown immediately, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0s !important;
+    }
+
+    html.js [data-reveal]:not(.is-visible),
+    html.js .skill-category:not(.is-visible) .skill-item {
+        opacity: 1;
+        transform: none;
+    }
+
+    .accent-bar::before,
+    .profile-photo-container {
+        animation: none !important;
     }
 }
