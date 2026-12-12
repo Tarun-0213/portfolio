@@ -4,25 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sulake Tarun - AI/ML Developer Portfolio</title>
+    <script>
+        /* Runs before first paint: enables the animation styles and applies the saved theme (no flash). */
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (!theme) {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="container">
             <div class="logo">ST</div>
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </div>
     </nav>
@@ -31,28 +52,33 @@
     <section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1 class="hero-title">Hi, I'm <span class="gradient-text">Sulake Tarun</span></h1>
-                <p class="hero-subtitle">AI/ML Developer | Computer Science Student | Tech Enthusiast</p>
-                <p class="hero-description">Passionate about building intelligent systems using Python, TensorFlow, and Machine Learning. Exploring LLMs, AI Agents, and Computer Vision.</p>
-                <div class="cta-buttons">
+                <h1 class="hero-title hero-anim" style="--i:0">Hi, I'm <span class="gradient-text">Sulake Tarun</span></h1>
+                <div class="accent-bar hero-anim" style="--i:1" aria-hidden="true"></div>
+                <p class="hero-subtitle">
+                    <span class="hero-anim" style="--i:2">AI/ML Developer |</span>
+                    <span class="hero-anim" style="--i:3">Computer Science Student |</span>
+                    <span class="hero-anim" style="--i:4">Tech Enthusiast</span>
+                </p>
+                <p class="hero-description hero-anim" style="--i:5">Passionate about building intelligent systems using Python, TensorFlow, and Machine Learning. Exploring LLMs, AI Agents, and Computer Vision.</p>
+                <div class="cta-buttons hero-anim" style="--i:6">
                     <a href="#projects" class="btn btn-primary">View My Work</a>
                     <a href="#contact" class="btn btn-secondary">Get In Touch</a>
                 </div>
-                <div class="social-links">
-                    <a href="https://github.com/Tarun-0213" target="_blank" title="GitHub">
+                <div class="social-links hero-anim" style="--i:7">
+                    <a href="https://github.com/Tarun-0213" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a href="https://linkedin.com/in/sulake-tarun" target="_blank" title="LinkedIn">
+                    <a href="https://linkedin.com/in/tarun-sulake" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
                         <i class="fab fa-linkedin"></i>
                     </a>
-                    <a href="mailto:sulaketarun0213@gmail.com" title="Email">
+                    <a href="mailto:sulaketarun0213@gmail.com" title="Email" aria-label="Email">
                         <i class="fas fa-envelope"></i>
                     </a>
                 </div>
             </div>
-            <div class="hero-image">
+            <div class="hero-image hero-anim hero-anim-image" style="--i:3">
                 <div class="profile-photo-container">
-                    <img src="profile.jpg" alt="Sulake Tarun - AI/ML Developer" class="profile-photo">
+                    <img src="profile.jpg" alt="Sulake Tarun - AI/ML Developer" class="profile-photo" width="320" height="320">
                 </div>
             </div>
         </div>
@@ -61,30 +87,28 @@
     <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
+            <h2 class="section-title" data-reveal="up">About Me</h2>
             <div class="about-content">
-                <div class="about-text">
+                <div class="about-image" data-reveal="left">
+                    <img src="profile.jpg" alt="Sulake Tarun" class="about-photo" width="320" height="380" loading="lazy">
+                </div>
+                <div class="about-text" data-reveal="right">
                     <p>I'm an enthusiastic Computer Science student at Potti Sriramulu Chalavadi Mallikarjuna Rao College of Engineering & Technology, expected to graduate in 2027. My passion lies in Artificial Intelligence, Machine Learning, and emerging technologies.</p>
                     <p>With hands-on experience in Python, TensorFlow, and OpenCV, I've developed several AI-driven projects that solve real-world problems. I'm particularly interested in Computer Vision, LLMs, and AI Agents.</p>
                     <p>I thrive in collaborative environments, bringing strong analytical and problem-solving skills to every project. Open to relocate and eager to contribute to innovative technology solutions.</p>
                     <div class="stats">
                         <div class="stat">
-                            <h3>3+</h3>
+                            <h3 data-count="3" data-suffix="+">3+</h3>
                             <p>Major Projects</p>
                         </div>
                         <div class="stat">
-                            <h3>2</h3>
+                            <h3 data-count="2" data-suffix="">2</h3>
                             <p>Internships</p>
                         </div>
                         <div class="stat">
-                            <h3>5+</h3>
+                            <h3 data-count="5" data-suffix="+">5+</h3>
                             <p>Hackathons</p>
                         </div>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div class="image-placeholder">
-                        <i class="fas fa-code"></i>
                     </div>
                 </div>
             </div>
@@ -94,10 +118,10 @@
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
+            <h2 class="section-title" data-reveal="up">Featured Projects</h2>
             <div class="projects-grid">
                 <!-- Project 1 -->
-                <div class="project-card">
+                <div class="project-card" data-reveal="scale">
                     <div class="project-image ai-ml-gradient">
                         <i class="fas fa-robot"></i>
                     </div>
@@ -111,12 +135,12 @@
                             <span class="tech-tag">MediaPipe</span>
                             <span class="tech-tag">TensorFlow</span>
                         </div>
-                        <a href="#" class="project-link">View Project →</a>
+                        <a href="https://github.com/Tarun-0213/Meta-Mirror" target="_blank" rel="noopener" class="project-link">View Project <span class="arrow">→</span></a>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="project-card">
+                <div class="project-card" data-reveal="scale">
                     <div class="project-image data-gradient">
                         <i class="fas fa-chart-bar"></i>
                     </div>
@@ -130,12 +154,12 @@
                             <span class="tech-tag">Pandas</span>
                             <span class="tech-tag">HTML/CSS</span>
                         </div>
-                        <a href="#" class="project-link">View Project →</a>
+                        <a href="https://github.com/Tarun-0213/Livingcostguide" target="_blank" rel="noopener" class="project-link">View Project <span class="arrow">→</span></a>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
-                <div class="project-card">
+                <div class="project-card" data-reveal="scale">
                     <div class="project-image mobile-gradient">
                         <i class="fas fa-mobile-alt"></i>
                     </div>
@@ -149,7 +173,7 @@
                             <span class="tech-tag">XML</span>
                             <span class="tech-tag">Android</span>
                         </div>
-                        <a href="#" class="project-link">View Project →</a>
+                        <a href="#" class="project-link">View Project <span class="arrow">→</span></a>
                     </div>
                 </div>
             </div>
@@ -159,9 +183,9 @@
     <!-- Skills Section -->
     <section id="skills" class="skills">
         <div class="container">
-            <h2 class="section-title">Skills & Technologies</h2>
+            <h2 class="section-title" data-reveal="up">Skills & Technologies</h2>
             <div class="skills-grid">
-                <div class="skill-category">
+                <div class="skill-category" data-reveal="up">
                     <h3><i class="fas fa-code"></i> Programming Languages</h3>
                     <div class="skill-items">
                         <span class="skill-item">Python</span>
@@ -171,7 +195,7 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category" data-reveal="up">
                     <h3><i class="fas fa-brain"></i> AI/ML & Data Science</h3>
                     <div class="skill-items">
                         <span class="skill-item">TensorFlow</span>
@@ -183,7 +207,7 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category" data-reveal="up">
                     <h3><i class="fas fa-database"></i> Databases & Tools</h3>
                     <div class="skill-items">
                         <span class="skill-item">MySQL</span>
@@ -195,7 +219,7 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category" data-reveal="up">
                     <h3><i class="fas fa-handshake"></i> Soft Skills</h3>
                     <div class="skill-items">
                         <span class="skill-item">Problem-Solving</span>
@@ -209,27 +233,106 @@
         </div>
     </section>
 
-    <!-- Achievements Section -->
-    <section class="achievements">
+    <!-- Experience & Education Timeline -->
+    <section id="experience" class="experience">
         <div class="container">
-            <h2 class="section-title">Achievements & Certifications</h2>
+            <h2 class="section-title" data-reveal="up">Experience & Education</h2>
+            <div class="timeline" id="timeline">
+                <div class="timeline-line" aria-hidden="true"><span class="timeline-progress"></span></div>
+
+                <article class="timeline-item" data-reveal="left">
+                    <span class="timeline-node" aria-hidden="true"></span>
+                    <div class="timeline-card">
+                        <span class="timeline-badge">Leadership</span>
+                        <h3>President</h3>
+                        <p class="timeline-org">INCEPTA Club, PSCMR College of Engineering & Technology</p>
+                        <p class="timeline-date">Present</p>
+                        <ul>
+                            <li>Lead technical events and coordinate student teams for the Dept. of CSE (AI & ML)</li>
+                            <li>Organize coding competitions and workshops for students</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="timeline-item" data-reveal="right">
+                    <span class="timeline-node" aria-hidden="true"></span>
+                    <div class="timeline-card">
+                        <span class="timeline-badge">Education</span>
+                        <h3>B.Tech, Computer Science & Engineering (AI & ML)</h3>
+                        <p class="timeline-org">Potti Sriramulu Chalavadi Mallikarjuna Rao College of Engineering & Technology</p>
+                        <p class="timeline-date">Sep 2023 – May 2027 · CGPA 8.41</p>
+                        <ul>
+                            <li>Coursework: Artificial Intelligence, Machine Learning, Data Structures, Computer Vision, Python Programming</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="timeline-item" data-reveal="left">
+                    <span class="timeline-node" aria-hidden="true"></span>
+                    <div class="timeline-card">
+                        <span class="timeline-badge">Internship</span>
+                        <h3>Data Science & ML Intern</h3>
+                        <p class="timeline-org">ExcelR</p>
+                        <p class="timeline-date">May 2026 – Jul 2026</p>
+                        <ul>
+                            <li>Preprocessed and cleaned datasets for analytics using Python, Pandas and NumPy</li>
+                            <li>Developed and evaluated machine learning models in an industry-oriented training program</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="timeline-item" data-reveal="right">
+                    <span class="timeline-node" aria-hidden="true"></span>
+                    <div class="timeline-card">
+                        <span class="timeline-badge">Internship</span>
+                        <h3>AI & ML Intern</h3>
+                        <p class="timeline-org">Blackbuck Engineers</p>
+                        <p class="timeline-date">May 2025 – Jul 2025</p>
+                        <ul>
+                            <li>Built and evaluated Python-based machine learning models during a 120-hour AI/ML internship</li>
+                            <li>Implemented machine learning workflows on real-world use cases</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="timeline-item" data-reveal="left">
+                    <span class="timeline-node" aria-hidden="true"></span>
+                    <div class="timeline-card">
+                        <span class="timeline-badge">Internship</span>
+                        <h3>Java Development Intern</h3>
+                        <p class="timeline-org">ExternsClub</p>
+                        <p class="timeline-date">Apr 2024 – Jun 2024</p>
+                        <ul>
+                            <li>Developed Java applications through hands-on assignments</li>
+                            <li>Strengthened object-oriented programming (OOP) concepts by applying them in code</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title" data-reveal="up">Achievements & Certifications</h2>
             <div class="achievements-grid">
-                <div class="achievement-item">
+                <div class="achievement-item" data-reveal="up">
                     <div class="achievement-icon"><i class="fas fa-briefcase"></i></div>
                     <h3>Internships</h3>
                     <p>Java Intern at ExternsClub & Python Intern at Blackbucks with experience in software development and AI</p>
                 </div>
-                <div class="achievement-item">
+                <div class="achievement-item" data-reveal="up">
                     <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
                     <h3>Hackathons</h3>
                     <p>Smart India Hackathon & Vignan's National Hackathon - AI-based projects showcased</p>
                 </div>
-                <div class="achievement-item">
+                <div class="achievement-item" data-reveal="up">
                     <div class="achievement-icon"><i class="fas fa-medal"></i></div>
                     <h3>Sports Achievement</h3>
                     <p>Bronze Medalist - National Karate Championship (2021)</p>
                 </div>
-                <div class="achievement-item">
+                <div class="achievement-item" data-reveal="up">
                     <div class="achievement-icon"><i class="fas fa-globe"></i></div>
                     <h3>International Representation</h3>
                     <p>Represented India in Korea–India Friendship Painting Competition (2017)</p>
@@ -241,26 +344,26 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="contact-subtitle">I'm open to opportunities, collaborations, and interesting projects. Feel free to reach out!</p>
+            <h2 class="section-title" data-reveal="up">Get In Touch</h2>
+            <p class="contact-subtitle" data-reveal="fade">I'm open to opportunities, collaborations, and interesting projects. Feel free to reach out!</p>
             <div class="contact-content">
                 <div class="contact-info">
-                    <div class="info-item">
+                    <div class="info-item" data-reveal="left">
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
                             <h4>Location</h4>
                             <p>Markapur, Andhra Pradesh, India</p>
-                            <p style="font-size: 0.9rem; color: #666;">Open to Relocate</p>
+                            <p class="info-note">Open to Relocate</p>
                         </div>
                     </div>
-                    <div class="info-item">
+                    <div class="info-item" data-reveal="left">
                         <i class="fas fa-phone"></i>
                         <div>
                             <h4>Phone</h4>
                             <a href="tel:+918978147166">+91 8978147166</a>
                         </div>
                     </div>
-                    <div class="info-item">
+                    <div class="info-item" data-reveal="left">
                         <i class="fas fa-envelope"></i>
                         <div>
                             <h4>Email</h4>
@@ -269,10 +372,10 @@
                     </div>
                 </div>
                 <form class="contact-form" id="contactForm">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
-                    <textarea placeholder="Your Message" rows="5" required></textarea>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <input type="text" placeholder="Your Name" aria-label="Your Name" required data-reveal="right">
+                    <input type="email" placeholder="Your Email" aria-label="Your Email" required data-reveal="right">
+                    <textarea placeholder="Your Message" aria-label="Your Message" rows="5" required data-reveal="right"></textarea>
+                    <button type="submit" class="btn btn-primary" data-reveal="right">Send Message</button>
                 </form>
             </div>
         </div>
@@ -280,15 +383,19 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
+        <div class="container" data-reveal="fade">
             <p>&copy; 2026 Sulake Tarun. All rights reserved.</p>
             <div class="footer-links">
-                <a href="https://github.com/Tarun-0213" target="_blank">GitHub</a>
-                <a href="https://linkedin.com/in/sulake-tarun" target="_blank">LinkedIn</a>
+                <a href="https://github.com/Tarun-0213" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com/in/tarun-sulake" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="mailto:sulaketarun0213@gmail.com">Email</a>
             </div>
         </div>
     </footer>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
     <script src="script.js"></script>
 </body>
