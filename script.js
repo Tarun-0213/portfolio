@@ -165,29 +165,16 @@
         $$('section[id]').forEach(section => sectionObserver.observe(section));
     }
 
-    /* ---------- Scroll-linked UI (navbar, back-to-top, timeline line) ---------- */
+    /* ---------- Scroll-linked UI (navbar, back-to-top) ---------- */
     const navbar = $('#navbar');
     const backToTop = $('#backToTop');
-    const timeline = $('#timeline');
     let ticking = false;
-
-    function updateTimeline() {
-        if (!timeline) return;
-        if (reduceMotion()) {
-            timeline.style.setProperty('--p', 1);
-            return;
-        }
-        const rect = timeline.getBoundingClientRect();
-        const progress = (window.innerHeight * 0.65 - rect.top) / rect.height;
-        timeline.style.setProperty('--p', Math.min(1, Math.max(0, progress)).toFixed(3));
-    }
 
     function update() {
         ticking = false;
         const y = window.scrollY;
         if (navbar) navbar.classList.toggle('scrolled', y > 20);
         if (backToTop) backToTop.classList.toggle('show', y > 600);
-        updateTimeline();
     }
 
     function requestUpdate() {
